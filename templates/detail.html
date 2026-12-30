@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<div class="detail">
+  <img src="{{ p.image }}" alt="{{ p.name }}">
+  <div>
+    <h1>{{ p.name }}</h1>
+    <p class="price"><strong>₹{{ p.price }}</strong> <s>₹{{ p.mrp }}</s> <em>{{ p.discount }}% off</em></p>
+    <p>{{ p.rating }} ★ ({{ reviews|length }} reviews) · {{ p.stock }} in stock</p>
+    <p>{{ p.description }}</p>
+    <form method="post" action="/cart/add/{{ p.id }}">
+      {% if p.sizes %}<label>Size <select name="size" required><option value="">Choose</option>
+        {% for s in p.sizes.split(",") %}<option>{{ s }}</option>{% endfor %}</select></label>{% endif %}
+      <label>Quantity <input id="qty" type="number" name="qty" value="1" min="1" max="{{ p.stock }}"></label>
+      {% if p.stock > 0 %}<button>Add to cart</button> <button name="buy" value="1">Buy now</button>{% else %}<b>Out of stock</b>{% endif %}
+    </form>
+    <form method="post" action="/wishlist/add/{{ p.id }}"><button class="plain">Add to wishlist</button></form>
+  </div>
+</div>
+<section class="box">
+  <h2>Ratings and reviews</h2>
+  <form method="post" action="/review/{{ p.id }}">
+    <select name="rating" required><option value="">Your rating</option>{% for n in [5,4,3,2,1] %}<option value="{{ n }}">{{ n }} ★</option>{% endfor %}</select>
+    <textarea name="comment" placeholder="Write your review" required></textarea>
+    <button>Post review</button>
+  </form>
+  {% for r in reviews %}<p><b>{{ r.name }}</b> {{ r.rating }} ★ <small>{{ r.created }}</small><br>{{ r.comment }}</p>
+  {% else %}<p>No reviews yet. Be the first to write one.</p>{% endfor %}
+</section>
+<h2>Similar products</h2>
+<div class="grid">{% for s in similar %}{{ card(s) }}{% endfor %}</div>
+{% endblock %}

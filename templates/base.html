@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopEase</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header>
+  <a class="logo" href="/">ShopEase</a>
+  {% if session.user_id %}
+  <form class="search" action="/products">
+    <input name="q" list="suggest" placeholder="Search jeans, kurti, shoes" value="{{ request.args.get('q', '') }}">
+    <datalist id="suggest">{% for s in types + categories %}<option value="{{ s }}">{% endfor %}</datalist>
+    <button>Search</button>
+  </form>
+  <nav>
+    <span>Hi, {{ session.name }}</span>
+    <a href="/wishlist">Wishlist</a><a href="/cart">Cart</a><a href="/orders">Orders</a><a href="/logout">Logout</a>
+  </nav>
+  {% endif %}
+</header>
+{% if session.user_id %}
+<div class="cats"><a href="/products">All</a>
+  {% for c in categories %}<a href="{{ url_for('products', category=c) }}">{{ c }}</a>{% endfor %}
+</div>
+{% endif %}
+<main>
+  {% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

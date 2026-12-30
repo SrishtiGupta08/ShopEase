@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+{% set a = request.args %}
+{% macro select(name, label, options) %}
+<select name="{{ name }}"><option value="">{{ label }}</option>
+  {% for o in options %}<option {% if a.get(name) == o|string %}selected{% endif %}>{{ o }}</option>{% endfor %}
+</select>
+{% endmacro %}
+<form class="filters">
+  <input type="hidden" name="q" value="{{ q }}">
+  {{ select("category", "Category", categories) }}
+  <input type="number" name="min" min="0" placeholder="Min ₹" value="{{ a.get('min', '') }}">
+  <input type="number" name="max" min="0" placeholder="Max ₹" value="{{ a.get('max', '') }}">
+  {{ select("rating", "Minimum rating", [3.5, 4, 4.5]) }}
+  {{ select("size", "Size", sizes) }}
+  {{ select("color", "Color", colors) }}
+  {{ select("discount", "Minimum discount %", [20, 30, 40, 50]) }}
+  <select name="sort">
+    {% for key, s in sorts.items() %}<option value="{{ key }}" {% if a.get('sort') == key %}selected{% endif %}>{{ s[0] }}</option>{% endfor %}
+  </select>
+  <button>Apply</button> <a href="/products">Clear</a>
+</form>
+<h2>{{ items|length }} results {% if q %}for “{{ q }}”{% endif %}</h2>
+<div class="grid">{% for p in items %}{{ card(p) }}{% else %}<p>No products found. Try another word or clear the filters.</p>{% endfor %}</div>
+{% if related %}<h2>Related products</h2><div class="grid">{% for p in related %}{{ card(p) }}{% endfor %}</div>{% endif %}
+{% endblock %}

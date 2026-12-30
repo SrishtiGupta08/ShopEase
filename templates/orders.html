@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your orders</h1>
+{% for o, items in orders %}
+<div class="box">
+  <h2>Order SE{{ "%05d"|format(o.id) }}</h2>
+  <p>{{ o.created }} · {{ o.status }} · {{ o.payment }}</p>
+  {% for i in items %}<p><a href="/product/{{ i.product_id }}">{{ i.name }}</a> {{ i.size }} × {{ i.qty }}, ₹{{ i.price * i.qty }}</p>{% endfor %}
+  <p><b>Total: ₹{{ o.total }}</b><br>{{ o.name }}, {{ o.mobile }}<br>{{ o.address }}</p>
+</div>
+{% else %}<p>No orders yet. <a href="/">Start shopping</a></p>{% endfor %}
+{% endblock %}

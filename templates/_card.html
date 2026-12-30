@@ -1,0 +1,8 @@
+{% macro card(p) %}
+<a class="card" href="/product/{{ p.id }}">
+  <img src="{{ p.image }}" alt="{{ p.name }}" loading="lazy">
+  <b>{{ p.name }}</b>
+  <span><strong>₹{{ p.price }}</strong> <s>₹{{ p.mrp }}</s> <em>{{ p.discount }}% off</em></span>
+  <small>{{ p.rating }} ★</small>
+</a>
+{% endmacro %}

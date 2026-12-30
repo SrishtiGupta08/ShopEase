@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Checkout</h1>
+<div class="box"><b>{{ session.name }}</b> · {{ session.mobile }}</div>
+<div class="box">
+  <h2>Delivery address</h2>
+  {% for a in addresses %}
+  <form method="post" action="/address">
+    <input type="hidden" name="id" value="{{ a.id }}">
+    <textarea name="address" required>{{ a.address }}</textarea><button class="plain">Save changes</button>
+  </form>
+  {% endfor %}
+  <form method="post" action="/address">
+    <textarea name="address" placeholder="House, street, city, state, PIN code" required></textarea><button>Save new address</button>
+  </form>
+</div>
+<form class="box" method="post">
+  <h2>Order summary</h2>
+  {% for i in items %}<p>{{ i.name }} × {{ i.qty }} = ₹{{ i.price * i.qty }}</p>{% endfor %}
+  <p><b>Total: ₹{{ total }}</b></p>
+  <label>Deliver to <select name="address_id" required>
+    {% for a in addresses %}<option value="{{ a.id }}">{{ a.address }}</option>{% endfor %}</select></label>
+  <label>Payment <select name="payment"><option>Cash on Delivery</option><option value="UPI Demo">UPI Demo Payment</option><option value="Online Demo">Online Payment Demo</option></select></label>
+  <small>Demo payments do not take any money.</small>
+  <button>Place order</button>
+</form>
+{% endblock %}

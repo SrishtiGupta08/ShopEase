@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<section class="banner">
+  <h1>Everyday style, easy prices</h1>
+  <p>Kurtis, jeans, shoes and more for the whole family.</p>
+  <a class="btn" href="/products?discount=40">Shop 40% off and above</a>
+</section>
+<div class="promos">
+  <a href="/products?q=Kurti">Festive kurtis</a><a href="/products?q=Shoes">Step out in new shoes</a><a href="/products?max=499">Under ₹499</a>
+</div>
+{% for title, items in sections %}
+<h2>{{ title }}</h2>
+<div class="grid">{% for p in items %}{{ card(p) }}{% endfor %}</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your {{ page }}</h1>
+{% for p in items %}
+<div class="box row">
+  <img src="{{ p.image }}" alt="{{ p.name }}">
+  <div>
+    <a href="/product/{{ p.id }}"><b>{{ p.name }}</b></a>
+    <p>₹{{ p.price }}{% if page == "cart" and p.size %} · Size {{ p.size }}{% endif %}</p>
+    {% if page == "cart" %}
+    <form method="post">
+      <button formaction="/cart/minus/{{ p.cid }}">−</button> {{ p.qty }}
+      <button formaction="/cart/plus/{{ p.cid }}">+</button>
+      <button class="plain" formaction="/cart/remove/{{ p.cid }}">Remove</button>
+    </form>
+    {% else %}
+    <form method="post" action="/cart/add/{{ p.id }}">
+      <input type="hidden" name="from_wishlist" value="1">
+      {% if p.sizes %}<select name="size" required><option value="">Size</option>{% for s in p.sizes.split(",") %}<option>{{ s }}</option>{% endfor %}</select>{% endif %}
+      <button>Move to cart</button>
+    </form>
+    <form method="post" action="/wishlist/remove/{{ p.id }}"><button class="plain">Remove</button></form>
+    {% endif %}
+  </div>
+</div>
+{% else %}<p>Nothing here yet. <a href="/products">Browse products</a></p>{% endfor %}
+{% if page == "cart" and items %}
+<div class="box">
+  <p>Subtotal (MRP): ₹{{ subtotal }}<br>You save: ₹{{ subtotal - total }}<br><b>Total: ₹{{ total }}</b></p>
+  <a class="btn" href="/checkout">Checkout</a>
+</div>
+{% endif %}
+{% endblock %}
